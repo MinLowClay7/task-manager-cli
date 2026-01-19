@@ -1,0 +1,11 @@
+# Entorno virtual
+venv/
+
+# Archivos Python
+__pycache__/
+*.pyc
+
+# Archivos de entorno
+.env
+.env.local
+.env.*.local
