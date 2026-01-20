@@ -4,6 +4,7 @@ from services.task_service import (
     update_task,
     delete_task
 )
+from storage.task_repository import load_tasks, save_tasks
 
 def show_menu():
     print("\n--- TASK MANAGER ---")
@@ -14,7 +15,7 @@ def show_menu():
     print("5. Salir")
 
 def main():
-    tasks = []
+    tasks = load_tasks()
 
     while True:
         show_menu()
@@ -25,6 +26,7 @@ def main():
                 title = input("Título: ")
                 description = input("Descripción (opcional): ")
                 create_task(tasks, title, description)
+                save_tasks(tasks)
                 print("Tarea creada correctamente.")
 
             elif option == "2":
@@ -33,14 +35,17 @@ def main():
             elif option == "3":
                 task_id = int(input("ID de la tarea: "))
                 update_task(tasks, task_id, completed=True)
+                save_tasks(tasks)
                 print("Tarea actualizada.")
 
             elif option == "4":
                 task_id = int(input("ID de la tarea: "))
                 delete_task(tasks, task_id)
+                save_tasks(tasks)
                 print("Tarea eliminada.")
 
             elif option == "5":
+                save_tasks(tasks)
                 print("Saliendo del sistema.")
                 break
 
