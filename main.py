@@ -7,12 +7,23 @@ from services.task_service import (
 from storage.task_repository import load_tasks, save_tasks
 
 def show_menu():
-    print("\n--- TASK MANAGER ---")
+    print("\n==============================")
+    print("      TASK MANAGER CLI        ")
+    print("==============================")
     print("1. Crear tarea")
     print("2. Listar tareas")
     print("3. Marcar tarea como completada")
     print("4. Eliminar tarea")
     print("5. Salir")
+
+
+def get_int_input(message: str) -> int:
+    while True:
+        try:
+            return int(input(message))
+        except ValueError:
+            print("Por favor, ingrese un número válido.")
+
 
 def main():
     tasks = load_tasks()
@@ -39,10 +50,16 @@ def main():
                 print("Tarea actualizada.")
 
             elif option == "4":
-                task_id = int(input("ID de la tarea: "))
-                delete_task(tasks, task_id)
-                save_tasks(tasks)
-                print("Tarea eliminada.")
+                task_id = get_int_input("ID de la tarea a eliminar: ")
+                confirm = input("¿Está seguro? (s/n): ").lower()
+
+                if confirm == "s":
+                    delete_task(tasks, task_id)
+                    save_tasks(tasks)
+                    print("Tarea eliminada.")
+                else:
+                    print("Operación cancelada.")
+
 
             elif option == "5":
                 save_tasks(tasks)

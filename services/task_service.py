@@ -24,9 +24,11 @@ def list_tasks(tasks: list) -> None:
         print("No hay tareas registradas.")
         return
 
+    print("\nID | Estado | Título")
+    print("-------------------------")
     for task in tasks:
         status = "✔" if task.completed else "✘"
-        print(f"[{status}] {task.id} - {task.title}")
+        print(f"{task.id:<2} |  {status}    | {task.title}")
 
 
 def update_task(tasks: list, task_id: int, completed: bool | None = None,
