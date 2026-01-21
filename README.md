@@ -1,13 +1,34 @@
 # Task Manager CLI
-
 Aplicación de consola en Python para la gestión de tareas, desarrollada como proyecto de portafolio para demostrar fundamentos de programación, estructura de proyecto y buenas prácticas.
 
-## Tecnologías
+## Funcionalidades
+- Crear tareas
+- Listar tareas
+- Marcar tareas como completadas
+- Eliminar tareas
+- Persistencia de datos en archivo JSON
+- Interfaz de línea de comandos clara y validada
+
+## Tecnologías utilizadas
 - Python 3
-- Git / GitHub
+- Programación Orientada a Objetos
+- Manejo de archivos JSON
+- Git & GitHub
+
+## Estructura del proyecto
+task-manager-cli/
+│
+├── models/ # Modelos del dominio
+├── services/ # Lógica de negocio (CRUD)
+├── storage/ # Persistencia de datos
+├── utils/ # Funciones auxiliares
+│
+├── main.py # Punto de entrada
+├── tasks.json # Archivo de datos
+└── README.md
 
 ## Estado del proyecto
-🚧 En desarrollo
+Version 1.0 (21/01/2026)
 
 -------------------------------------------------------
 
@@ -58,4 +79,20 @@ storage          /	      Guardar y cargar datos
 utils            /  	Utilidades (fechas, validaciones)
 main.py	         /            Punto de entrada
 
-# 
+## ▶️ Cómo ejecutar el proyecto
+
+1. Clonar el repositorio:
+```bash
+git clone https://github.com/TU_USUARIO/task-manager-cli.git
+cd task-manager-cli 
+```
+2. Crear y activar entorno virtual:
+```bash
+python -m venv venv
+source venv/bin/activate   # Linux / macOS
+venv\Scripts\activate      # Windows
+```
+3. Ejecutar la aplicación:
+```bash
+python main.py
+```
