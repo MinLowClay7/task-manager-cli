@@ -2,6 +2,9 @@ from models.task import Task
 from utils.date_utils import get_current_datetime
 
 def create_task(tasks: list, title: str, description: str | None) -> Task:
+    """
+    Crea una nueva tarea y la agrega a la lista de tareas.
+    """
     if not title or title.strip() == "":
         raise ValueError("El título no puede estar vacío")
 
@@ -20,6 +23,9 @@ def create_task(tasks: list, title: str, description: str | None) -> Task:
 
 
 def list_tasks(tasks: list) -> None:
+    """
+    Muestra todas las tareas registradas.
+    """
     if not tasks:
         print("No hay tareas registradas.")
         return
@@ -33,6 +39,9 @@ def list_tasks(tasks: list) -> None:
 
 def update_task(tasks: list, task_id: int, completed: bool | None = None,
                 title: str | None = None, description: str | None = None) -> None:
+    """
+    Actualiza una tarea existente.
+    """
     task = next((t for t in tasks if t.id == task_id), None)
 
     if not task:
@@ -47,6 +56,9 @@ def update_task(tasks: list, task_id: int, completed: bool | None = None,
 
 
 def delete_task(tasks: list, task_id: int) -> None:
+    """
+    Elimina una tarea por su ID.
+    """
     task = next((t for t in tasks if t.id == task_id), None)
 
     if not task:

@@ -63,7 +63,7 @@ def main():
 
             elif option == "5":
                 save_tasks(tasks)
-                print("Saliendo del sistema.")
+                print("Gracias por usar Task Manager CLI.")
                 break
 
             else:
